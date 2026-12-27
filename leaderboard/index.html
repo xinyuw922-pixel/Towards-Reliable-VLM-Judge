@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLM Judge Leaderboard | Towards Reliable VLM Judges</title>
+  <meta name="description" content="Compare model judgments across MiniGrid, MiniWorld and Habitat. Explore intervention discrimination, visual consistency and task accuracy.">
+  <link rel="icon" href="../assets/ustc.ico">
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/shared.css">
+  <link rel="stylesheet" href="board.css">
+  <script defer src="../assets/lucide.min.js"></script>
+  <script type="module" src="board.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <nav class="wrap" aria-label="Project">
+      <a href="../" class="brand"><img src="../assets/ustc.ico" alt="USTC" width="32" height="32">Reliable VLM Judges</a>
+      <div class="resources">
+        <a href="https://arxiv.org/abs/2611.13596" target="_blank" rel="noreferrer">Paper <i data-lucide="arrow-up-right"></i></a>
+        <a href="https://huggingface.co/datasets/nahco318/Towards-Reliable-VLM-Judges" target="_blank" rel="noreferrer">Dataset <i data-lucide="arrow-up-right"></i></a>
+        <a href="https://github.com/xinyuw922-pixel/Towards-Reliable-VLM-Judge" target="_blank" rel="noreferrer" aria-label="GitHub repository" data-tip="GitHub repository"><i data-lucide="github"></i></a>
+      </div>
+      <a href="../" class="project">Project page <i data-lucide="arrow-up-right"></i></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <header class="intro">
+      <div>
+        <h1>VLM Judge Leaderboard</h1>
+        <div id="summary" aria-live="polite">Loading results…</div>
+      </div>
+      <div class="actions" id="actions" hidden>
+        <div id="release"></div>
+        <button class="icon" id="share" aria-label="Copy view link" data-tip="Copy view link"><i data-lucide="link-2"></i></button>
+        <button class="icon" id="download" aria-label="Export results" data-tip="Export results" popovertarget="exports"><i data-lucide="download"></i></button>
+        <div id="exports" popover class="menu">
+          <button id="csv"><i data-lucide="table-2"></i>Current view · CSV</button>
+          <a id="json" download><i data-lucide="braces"></i>Full release · JSON</a>
+        </div>
+      </div>
+    </header>
+    <div id="error" role="alert" hidden>
+      <p id="message"></p><button class="outline" id="retry">Retry</button>
+      <a href="./" id="latest" hidden>View latest release</a>
+    </div>
+    <div id="results" hidden>
+      <div class="tabs-row">
+        <div class="tabs" role="group" aria-label="Benchmark" id="tabs"></div>
+        <div class="references-nav">
+          <button class="guide" id="overview" hidden></button>
+          <button class="guide" id="guide" aria-label="Metrics and protocol" data-tip="Metrics and protocol"><i data-lucide="book-open"></i>Metrics &amp; protocol</button>
+        </div>
+      </div>
+      <section aria-label="Rankings">
+        <div class="toolbar">
+          <div id="task"></div>
+          <div id="evidence" class="switch" role="group" aria-label="Evidence format"></div>
+          <label class="search">
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="Search models" id="search" aria-label="Search models, providers or cohorts" autocomplete="off">
+          </label>
+          <button class="dark" id="compare"><i data-lucide="columns-2"></i><span>Compare</span></button>
+        </div>
+        <div id="ranking"></div>
+        <div id="selection" hidden>
+          <div id="chips"></div>
+          <button id="clear">Clear all</button>
+        </div>
+        <div class="table-foot">
+          <span id="count" role="status"></span>
+          <div id="pages" hidden></div>
+        </div>
+        <p id="note"></p>
+      </section>
+      <section class="formats" aria-labelledby="formats-title">
+        <h2 id="formats-title">Composite vs. Split</h2>
+        <p>In MiniGrid Task C, both formats use the same prompt and the same frames in the same order.</p>
+        <dl>
+          <div>
+            <dt><span class="key-dot composite" aria-hidden="true"></span>Composite</dt>
+            <dd>The model receives one storyboard image with all the frames arranged in a grid.</dd>
+          </div>
+          <div>
+            <dt><span class="key-dot split" aria-hidden="true"></span>Split</dt>
+            <dd>The model receives each frame as a separate image, all in a single request.</dd>
+          </div>
+          <div>
+            <dt>Δ (pp)</dt>
+            <dd>Split score minus Composite score, in percentage points. A positive value means Split scored higher.</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="related" aria-label="Further reading">
+        <a class="example" href="../#examples">
+          <img src="../assets/taskc_gifs/full_clean.gif" width="56" height="56" loading="lazy" alt="KeyCorridor">
+          <span>MiniGrid · Task C<strong>Full, NoCue and CF trajectories</strong></span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="../#benchmark">Explore the exams <i data-lucide="arrow-right"></i></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <span>University of Science and Technology of China</span>
+    <a href="https://arxiv.org/abs/2611.13596">arXiv:2611.13596</a>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header>
+      <h2 id="panel-title"></h2>
+      <button id="share-panel" class="icon" aria-label="Copy comparison link" data-tip="Copy comparison link"><i data-lucide="link-2"></i></button>
+      <form method="dialog"><button aria-label="Close" class="icon"><i data-lucide="x"></i></button></form>
+    </header>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" popover="manual"></div>
+  <div id="hint" role="tooltip" popover="manual"></div>
+</body>
+</html>

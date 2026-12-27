@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-12",
+    "label": "December 2026",
+    "file": "results/2026-12.json",
+    "source": "results/2026-12.json"
+  },
+  {
+    "id": "paper-2026",
+    "label": "Paper results · 2026",
+    "file": "paper.json",
+    "source": "https://arxiv.org/abs/2611.13596"
+  }
+]

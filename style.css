@@ -30,7 +30,7 @@ button svg { pointer-events: none; }
 main { max-width: 1100px; margin: auto; padding: 0 32px; }
 section { scroll-margin-top: 28px; }
 .site-nav { height: 74px; display: flex; align-items: center; justify-content: center; padding: 14px 32px; }
-.site-nav nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 1036px; gap: 16px; font-size: 16px; font-weight: 600; }
+.site-nav nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(166px, 1fr); width: 100%; max-width: 1036px; gap: 16px; font-size: 16px; font-weight: 600; }
 .site-nav a { display: flex; align-items: center; justify-content: center; height: 44px; min-width: 0; padding: 0 2px; color: #444; background: var(--soft); border: 1px solid #ddd; border-radius: 4px; }
 .site-nav a:hover { color: var(--blue); background: #eef6fc; border-color: #a3cce5; }
 .publication { text-align: center; padding: 28px 0 35px; max-width: 1000px; margin: auto; }
@@ -51,6 +51,8 @@ sup { font-size: 11px; }
 .button.primary:hover { background: #202020; color: white; }
 .resource-buttons .button { border-radius: 23px; min-height: 40px; background: #363636; color: white; border-color: #363636; padding: 8px 20px; font-size: 15px; }
 .resource-buttons .button:disabled { background: #555; border-color: #555; color: #eee; opacity: .75; }
+.resource-buttons .button:hover:not(:disabled) { background: #202020; border-color: #202020; color: white; }
+.site-nav .board-link { gap: 6px; }
 .section { padding: 35px 0 48px; }
 .section-heading { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; margin-bottom: 26px; }
 .section-heading .eyebrow { display: none; }
@@ -165,8 +167,9 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; }
 }
 @media (max-width: 760px) {
   main { padding: 0 19px; }
-  .site-nav { height: 66px; padding: 12px; }
-  .site-nav nav { gap: 6px; font-size: 14px; }
+  .site-nav { height: auto; padding: 12px; }
+  .site-nav nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 14px; }
+  .site-nav .board-link { grid-column: 1 / -1; }
   .site-nav a { height: 42px; }
   .publication { padding: 22px 0 26px; }
   h1 { font-size: 30px; line-height: 1.2; }
@@ -221,7 +224,12 @@ dialog img { display: block; max-width: 100%; height: auto; margin: auto; }
   .resources p:not(.eyebrow) { font-size: 14px; }
   footer { font-size: 10px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 530px) {
+  .resource-buttons { display: grid; grid-template-columns: 1fr 1fr; max-width: 380px; margin-inline: auto; }
+  .resource-buttons .button { padding-inline: 4px; }
+  .resource-buttons .board-link { grid-column: 1 / -1; }
+}
+@media (max-width: 410px) {
   .site-nav { padding-left: 6px; padding-right: 6px; }
   .site-nav nav { gap: 4px; font-size: 12px; }
   .site-nav a { padding: 0; }
