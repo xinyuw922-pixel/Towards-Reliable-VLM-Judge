@@ -23,6 +23,7 @@
     <a href="https://arxiv.org/abs/2611.13596"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b" alt="arXiv"></a>
     <a href="https://xinyuw922-pixel.github.io/Towards-Reliable-VLM-Judge/"><img src="https://img.shields.io/badge/Project_Page-Towards_Reliable_VLM_Judges-green" alt="Project Page"></a>
     <a href="https://huggingface.co/datasets/nahco318/Towards-Reliable-VLM-Judges"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-blue" alt="Hugging Face Dataset"></a>
+    <a href="https://xinyuw922-pixel.github.io/Towards-Reliable-VLM-Judge/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-View_Results-345fd1" alt="View the VLM Judge Leaderboard"></a>
   </p>
 </div>
 
