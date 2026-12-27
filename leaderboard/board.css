@@ -61,7 +61,6 @@ h1 { font-size:48px; font-weight:530; line-height:1.12 }
 .dark { border-color:var(--ink); background:var(--ink); color:white }
 .dark:hover:not(:disabled) { background:#323944; border-color:#323944; color:white }
 .tabs-row { border-bottom:1px solid var(--line) }
-.references-nav { display:flex; gap:24px; align-items:center }
 .tabs { gap:30px }
 .tabs button,.guide { gap:8px; color:#626b79; font-weight:535; font-size:14px }
 .tabs button { height:50px; border-bottom:2px solid transparent; margin-bottom:-1px }
@@ -72,6 +71,17 @@ h1 { font-size:48px; font-weight:530; line-height:1.12 }
   content:""; position:absolute; top:16px; left:-20px; height:17px; border-left:1px solid var(--line);
 }
 .guide { font-size:13px }
+#task-tabs {
+  display:flex; gap:4px; margin-top:18px; padding:4px;
+  background:var(--soft); border-radius:8px;
+}
+#task-tabs button {
+  flex:1; min-height:36px; color:#535e70; font-size:14px; font-weight:560; border-radius:5px;
+}
+#task-tabs button[aria-pressed=false]:hover { background:#e9eef7; color:var(--blue) }
+#task-tabs [aria-pressed=true] {
+  background:white; color:var(--blue); box-shadow:0 1px 3px #1625431f, 0 0 0 1px #1625430a;
+}
 .toolbar { min-height:86px; gap:20px; scroll-margin-top:10px }
 .pick { gap:6px; position:relative; cursor:pointer }
 .pick:focus-within,.search:focus-within { outline:2px solid #a1b8f0; outline-offset:3px; border-radius:5px }
@@ -81,6 +91,7 @@ h1 { font-size:48px; font-weight:530; line-height:1.12 }
 }
 .pick svg { width:16px; height:16px; color:var(--muted) }
 #task { font-size:17px; font-weight:625 }
+#task small { display:block; font-size:12px; font-weight:450; color:var(--muted); margin-top:2px }
 #task .pick { min-height:38px }
 .switch { background:#eff1f4; gap:2px; border-radius:7px; padding:3px }
 .switch button { height:30px; padding:0 13px; font-size:13px; font-weight:520; color:#586273; border-radius:5px }
@@ -323,7 +334,6 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
   .toolbar:has(.switch:not([hidden])) .search { grid-column:span 2; width:100%; max-width:none }
   #compare { justify-self:end }
   .guide { gap:5px; font-size:12px }
-  .references-nav { gap:14px }
   .tabs button { font-size:13px; gap:6px }
   .resources a:first-child,.resources a:nth-child(2) { display:none }
   .profiles .subhead th { padding:0 }
@@ -349,9 +359,11 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
   .tabs button { height:44px; gap:4px }
   .tabs [data-tab="scale"]:not(:first-child) { margin-left:0 }
   .tabs [data-tab="scale"]:not(:first-child):before { display:none }
-  .references-nav { margin-left:16px }
-  .guide { font-size:0; gap:0; min-height:40px; padding-inline:3px }
+  .guide { margin-left:16px; font-size:0; gap:0; min-height:40px; padding-inline:3px }
   .guide svg { width:18px; height:18px }
+  #task-tabs { margin-top:12px; gap:1px; padding:3px }
+  #task-tabs button { font-size:12px; min-height:38px }
+  #task-tabs [data-task="overview"] { flex:1.35 }
   .toolbar,.toolbar:has(.switch:not([hidden])) { display:grid; grid-template-columns:1fr auto; gap:12px 10px }
   #task,.toolbar:has(.switch:not([hidden])) #task { grid-column:1/-1 }
   #task .pick { min-height:28px }
@@ -420,7 +432,7 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
 }
 
 @media (max-width:600px) {
-  .references-nav { margin-left:11px; gap:7px }
+  .guide { margin-left:11px }
   .tabs button svg { display:none }
   .intro { margin:25px 0 10px; gap:14px }
   h1 { font-size:32px }
@@ -462,7 +474,8 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
 @media(max-width:410px) {
   .wrap { width:calc(100% - 24px) }
   .tabs button { font-size:12px }
-  .references-nav { margin-left:8px; gap:4px }
+  .guide { margin-left:8px }
+  #task-tabs button { font-size:11px }
   .bar .brand { font-size:14px }
   .bar .brand img { width:23px; height:23px }
   #selection img,#selection .fallback { display:none }
@@ -489,4 +502,18 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
   .scores .plot-label { font-size:10px }
   dialog h2 { font-size:19px }
   .dark { padding:0 10px; gap:6px }
+}
+@media (max-width:760px) {
+  /* With one score, keep the model, bar and value on the same line. */
+  .scores.single-metric tr {
+    grid-template-columns:32px minmax(0,1.65fr) minmax(0,1fr) 72px 28px;
+    grid-template-rows:minmax(54px,auto); padding-bottom:0;
+  }
+  .scores.single-metric tr > :is(th,td) {
+    grid-row:1; grid-column:auto; position:static; margin:0; width:auto; height:auto; min-width:0;
+  }
+  .scores.single-metric .identity { padding-inline:4px 8px }
+  .scores.single-metric .plot-label { display:none }
+  .scores.single-metric td.accuracy::after { content:'%' }
+  .scores.single-metric .number button { height:44px }
 }

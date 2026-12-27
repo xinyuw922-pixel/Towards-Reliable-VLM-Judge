@@ -1,5 +1,5 @@
 import {benchmarks, views, metrics, formats, pairedMetrics, rankModels, format, values} from './metrics.js';
-import {escapeHTML as esc, icon, mark, tableHTML, isPaired} from './table.js';
+import {escapeHTML as esc, icon, mark, tableHTML, isPaired, overviewMetric} from './table.js';
 import {guideHTML, profileHTML} from './profiles.js';
 import {readManifest, readRelease} from './releases.js';
 
@@ -7,11 +7,10 @@ const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const pageSize = 25;
 const state = {
-  benchmark: 'grid', view: 'C', mode: 'both', metric: 'idr', sort: 'split',
+  benchmark: 'grid', view: 'overview', mode: 'both', metric: 'idr', sort: 'splitC',
   ascending: false, page: 1, selection: new Set()
 };
 let releases, release, models, filtered, available, modes, comparison = [];
-let gridDetail;
 const oneOf = (options, value) => options.includes(value) ? value : options[0];
 const modelByID = id => models.find(m => m.id === id);
 const panel = $('#panel');
@@ -62,11 +61,13 @@ async function start() {
   release = wanted ? releases.find(r=>r.id===wanted) : releases[0];
   if (!release) throw new Error('Unknown release: '+wanted);
   ({models, modes, metrics:state.pairedMetrics, available} = await readRelease(release));
-  const tab = available.find(b=>b.views.includes(params.get('view'))) || available[0];
+  // Old shared links identify the individual task by its sort column.
+  const requested = params.get('view')==='local' ? oneOf(['A','B','E'],params.get('sort')) : params.get('view');
+  const tab = available.find(b=>b.views.includes(requested)) || available[0];
   state.benchmark = tab.key;
   state.mode = oneOf(modes,params.get('mode'));
   state.metric = oneOf(state.pairedMetrics,params.get('metric'));
-  configure(oneOf(tab.views,params.get('view')));
+  configure(oneOf(tab.views,requested));
   if (state.columns.includes(params.get('sort')) && params.get('sort')!=='ci') state.sort=params.get('sort');
   state.ascending = params.get('order')==='asc';
   state.page = Math.max(1,parseInt(params.get('page'),10)||1);
@@ -83,6 +84,9 @@ async function start() {
     ['boxes',new Set(available.map(b=>b.key==='scale'?'grid':b.key)).size,'environment']
   ].map(([i,n,label])=>`<span>${icon(i)}${n} ${label}${n===1?'':'s'}</span>`).join('');
   $('#tabs').innerHTML = available.map(b=>`<button data-tab="${b.key}">${icon(b.icon)}${b.label}</button>`).join('');
+  const grid = available.find(b=>b.key==='grid');
+  if (grid) $('#task-tabs').innerHTML = grid.views.map(key=>
+    `<button data-task="${key}">${views[key].title}</button>`).join('');
   controls();
   render();
   const initial = [...new Set(params.getAll('profile'))].map(modelByID).filter(Boolean).slice(0,4);
@@ -95,19 +99,20 @@ function controls() {
   }
   const tab = available.find(b=>b.key===state.benchmark);
   const v = views[state.view];
-  if (tab.key==='grid' && state.view!=='overview') gridDetail = state.view;
-  const summary = $('#overview');
-  summary.hidden = !tab.views.includes('overview');
-  const inOverview = state.view==='overview';
-  summary.dataset.tip = inOverview ? 'Back to task results' : 'MiniGrid · All five tasks';
-  summary.setAttribute('aria-label',summary.dataset.tip);
-  summary.innerHTML = inOverview ? icon('chart-bar')+'Task view' : icon('table-2')+'All tasks';
-  const options = tab.views.map(key=>[key,views[key].title+' · '+views[key].name]);
-  $('#task').innerHTML = options.length===1 ? options[0][1] : pick('task-select','Task',options,state.view);
+  $('#task-tabs').hidden = tab.key!=='grid';
+  if (tab.key==='grid') {
+    for (const button of $('#task-tabs').children) {
+      button.setAttribute('aria-pressed',button.dataset.task===state.view);
+    }
+    $('#task').innerHTML = `${v.name}<small>${v.support}</small>`;
+  } else {
+    const options = tab.views.map(key=>[key,views[key].title+' · '+views[key].name]);
+    $('#task').innerHTML = options.length===1 ? options[0][1] : pick('task-select','Task',options,state.view);
+  }
   $('#evidence').hidden = state.view !== 'C';
   $('#evidence').innerHTML = modes.map(mode =>
     `<button data-mode="${mode}" aria-pressed="${state.mode===mode}">${mode==='both'?'Both':metrics[mode][0]}</button>`).join('');
-  $('#note').innerHTML = `<strong>${v.support}</strong> ${v.note}`;
+  $('#note').innerHTML = tab.key==='grid' && state.view!=='overview' ? v.note : `<strong>${v.support}</strong> ${v.note}`;
 }
 
 function render() {
@@ -123,8 +128,13 @@ function render() {
   const count = pages>1 ? `${offset+1}–${Math.min(offset+pageSize,filtered.length)} of ${filtered.length}` :
     query ? `${filtered.length} of ${ranked.length}` : ranked.length;
   const label = metrics[state.sort][0];
-  const sortLabel = isPaired(state) && state.sort!=='vcc' ?
+  let sortLabel = isPaired(state) && state.sort!=='vcc' ?
     (state.sort==='delta' ? metrics[state.metric][0]+' '+label : label+' '+metrics[state.metric][0]) : label;
+  if (state.view==='overview') {
+    const task = ['gridC','splitC'].includes(state.sort) ? 'Task '+label : label;
+    sortLabel = `${task} · ${overviewMetric(state.sort)}`;
+    $('#task small').textContent = 'Ranked by '+sortLabel;
+  }
   $('#count').textContent = count+(ranked.length===1?' model':' models')+' · Ranked by '+sortLabel;
   $('#pages').hidden = pages <= 1;
   $('#pages').innerHTML = `<button class="icon" data-page="-1" aria-label="Previous page" ${state.page===1?'disabled':''}>${icon('chevron-left')}</button>
@@ -162,8 +172,9 @@ function changeTask(view) {
   controls();
   render();
 }
-$('#overview').onclick = () => {
-  changeTask(state.view==='overview' ? gridDetail || 'C' : 'overview');
+$('#task-tabs').onclick = event => {
+  const task = event.target.closest('[data-task]')?.dataset.task;
+  if (task && task!==state.view) changeTask(task);
 };
 $('#task').onchange = event => {
   changeTask(event.target.value);

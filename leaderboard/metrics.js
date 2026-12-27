@@ -25,7 +25,7 @@ export const metrics = {
 export const pairedMetrics = ['idr', 'jacc', 'active'];
 export const formats = ['composite', 'split'];
 export const benchmarks = {
-  grid: {label: 'MiniGrid', icon: 'grid-2x2', views: ['C', 'D', 'local', 'overview']},
+  grid: {label: 'MiniGrid', icon: 'grid-2x2', views: ['overview', 'A', 'B', 'C', 'D', 'E']},
   world: {label: 'MiniWorld', icon: 'box', views: ['world']},
   habitat: {label: 'Habitat', icon: 'house', views: ['habitat.C', 'habitat.D', 'habitat']},
   scale: {label: 'Scale-2', icon: 'layers', views: ['scaleC', 'scaleD']}
@@ -35,9 +35,19 @@ const scaleMetrics = ['idr', 'active', 'cf', 'ci'];
 const habitatMetrics = ['idr', 'accuracy', 'active', 'cf', 'ci'];
 export const views = {
   overview: {
-    title: 'All tasks', name: 'MiniGrid overview', columns: ['A', 'B', 'gridC', 'splitC', 'gridD', 'E'],
+    title: 'All Tasks', name: 'MiniGrid overview', columns: ['A', 'B', 'gridC', 'splitC', 'gridD', 'E'],
     support: 'Five tasks · 1,202 questions',
     note: 'A, B and E show accuracy. C and D show raw IDR. The two Task C columns use the same questions.'
+  },
+  A: {
+    title: 'Task A', name: 'Next-state prediction', columns: ['accuracy'],
+    support: '103 questions',
+    note: 'Given the current observation and an action, the model chooses the correct next observation.'
+  },
+  B: {
+    title: 'Task B', name: 'Scene parsing', columns: ['accuracy'],
+    support: '144 questions',
+    note: 'The model describes the visible scene in a structured response. Output-format errors count as incorrect.'
   },
   C: {
     title: 'Task C', name: 'Trajectory judgment', columns: [...pairedMetrics, 'vcc'],
@@ -49,10 +59,10 @@ export const views = {
     support: '12 groups · 144 questions',
     note: 'A successful reference precedes the query. Strict scoring counts invalid and truncated verdicts as incorrect. Composite only.'
   },
-  local: {
-    title: 'Tasks A / B / E', name: 'Local diagnostics', columns: ['A', 'B', 'E'],
-    support: '103 / 144 / 325 questions',
-    note: 'Task A tests transitions, B tests scene parsing and E tests state tracking. Scores reflect the paper’s response-format requirements.'
+  E: {
+    title: 'Task E', name: 'State tracking', columns: ['accuracy'],
+    support: '325 questions',
+    note: 'The model answers questions about the state at specific points in a trajectory.'
   },
   world: {
     title: 'Tasks A / C / D', name: 'Composite accuracy', columns: ['C', 'deltaC', 'D', 'deltaD', 'A'],
@@ -91,7 +101,7 @@ export function section(model, view) {
     return {A:model.A, B:model.B, E:model.E, gridC:model.C?.composite?.idr,
       splitC:model.C?.split?.idr, gridD:model.D?.idr};
   }
-  if (view === 'local') return {A:model.A, B:model.B, E:model.E};
+  if (['A','B','E'].includes(view)) return {accuracy:model[view]};
   if (view === 'habitat') {
     const h = model.habitat;
     return h && {A: h.A, C: h.C?.accuracy, D: h.D?.accuracy};

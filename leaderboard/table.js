@@ -17,6 +17,7 @@ export function mark(model) {
 }
 
 export const isPaired = state => state.view === 'C' && state.mode === 'both';
+export const overviewMetric = key => ['A','B','E'].includes(key) ? 'Accuracy' : 'Raw IDR';
 const dot = type => `<span class="key-dot ${type}"></span>`;
 const pos = n => `style="left:${n}%"`;
 
@@ -61,8 +62,7 @@ function heading(key, state) {
   const current = key === state.sort;
   const order = current ? `aria-sort="${state.ascending?'ascending':'descending'}"` : '';
   const desc = formats.includes(key) ? metrics[state.metric][0]+ ' · '+tip : tip;
-  const overviewMetric = ['A','B','E'].includes(key) ? 'Accuracy' : 'Raw IDR';
-  const detail = state.view==='overview' ? `<small>${overviewMetric} (%)</small>` : '';
+  const detail = state.view==='overview' ? `<small>${overviewMetric(key)} (%)</small>` : '';
   return `<th class="number ${key}" ${order}>
     <button data-sort="${key}" data-tip="${desc}">${formats.includes(key)?dot(key):''}<span>${label}${detail}</span>
       ${icon(current ? state.ascending ? 'arrow-up' : 'arrow-down' : 'arrow-up-down')}
@@ -104,7 +104,8 @@ function rowHTML({rank, model, scores}, state) {
 export function tableHTML(rows, state) {
   if (!rows.length) return `<div class="empty">${icon('search-x')}<strong>No matching models</strong>
     <button class="outline" id="clear-search">Clear search</button></div>`;
-  return `<div class="scroll"><table data-view="${state.view}" style="--metrics:${state.columns.length}" class="scores ${isPaired(state)?'paired':''} ${state.columns.includes('ci')?'has-ci':''}" aria-label="${views[state.view].name} (% unless marked)">
+  const single = state.columns.length===1 && !isPaired(state);
+  return `<div class="scroll"><table data-view="${state.view}" style="--metrics:${state.columns.length}" class="scores ${isPaired(state)?'paired':''} ${state.columns.includes('ci')?'has-ci':''} ${single?'single-metric':''}" aria-label="${views[state.view].name} (% unless marked)">
     <thead><tr>
       <th class="rank">Rank</th><th class="identity">Model</th>
       ${plotHeader(state)}
