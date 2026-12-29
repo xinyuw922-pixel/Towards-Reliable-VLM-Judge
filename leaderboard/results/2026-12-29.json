@@ -1,0 +1,736 @@
+{
+  "edition": "December 29, 2026",
+  "cohorts": {
+    "Paper": {
+      "source": "https://arxiv.org/abs/2611.13596",
+      "release": "paper-2026"
+    },
+    "2026-12": {
+      "date": "2026-12-27",
+      "benchmark": "MiniGrid",
+      "responses_per_model": 1688,
+      "scoring": "Task A, B and E: native accuracy (Task B threshold 0.90). Task C: 18 unframed orig.clean groups; VCC over matched UIDs with two valid verdicts. Task D: 12 orig.clean.neu groups; 95% group bootstrap, 20000 draws, base seed 20260724."
+    },
+    "2026-12-29": {
+      "date": "2026-12-29",
+      "benchmark": "MiniGrid",
+      "responses_per_model": 1688,
+      "scoring": "Task A, B and E: native accuracy (Task B threshold 0.90). Task C: 18 unframed orig.clean groups; VCC over matched UIDs with two valid verdicts. Task D: 12 orig.clean.neu groups; 95% group bootstrap, 20000 draws, base seed 20260724. Task C: JAcc uses all 18 Full items; IDR and Active use valid Full/CF pairs.",
+      "reasoning_effort": "medium",
+      "max_output_tokens": {
+        "A": 512,
+        "B": 2048,
+        "C": 256,
+        "D": 256,
+        "E": 256
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "GPT-4o",
+      "provider": "OpenAI",
+      "A": 21.4,
+      "B": 0,
+      "E": 49.5,
+      "C": {
+        "composite": {
+          "idr": 22,
+          "jacc": 28,
+          "active": 28
+        },
+        "split": {
+          "idr": 72,
+          "jacc": 78,
+          "active": 78
+        },
+        "vcc": 70.6
+      },
+      "D": {
+        "active": 75,
+        "idr": 50,
+        "ci": [
+          25,
+          75
+        ]
+      },
+      "world": {
+        "A": 55,
+        "C": 75,
+        "deltaC": -16,
+        "D": 50,
+        "deltaD": 5
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "GPT-5.4",
+      "provider": "OpenAI",
+      "A": 25.2,
+      "B": 11.1,
+      "E": 61.5,
+      "C": {
+        "composite": {
+          "idr": 6,
+          "jacc": 6,
+          "active": 6
+        },
+        "split": {
+          "idr": 6,
+          "jacc": 6,
+          "active": 6
+        },
+        "vcc": 100
+      },
+      "D": {
+        "active": 75,
+        "idr": 33.3,
+        "ci": [
+          8.3,
+          58.3
+        ]
+      },
+      "scaleC": {
+        "active": 52.3,
+        "cf": 62.9,
+        "idr": 31.4,
+        "ci": [
+          27.1,
+          35.7
+        ]
+      },
+      "scaleD": {
+        "active": 72,
+        "cf": 53,
+        "idr": 32.2,
+        "ci": [
+          27.8,
+          36.6
+        ]
+      },
+      "world": {
+        "A": 50,
+        "C": 51,
+        "deltaC": 3,
+        "D": 66,
+        "deltaD": -2
+      },
+      "habitat": {
+        "A": 44.7,
+        "C": {
+          "accuracy": 59,
+          "active": 28,
+          "cf": 90,
+          "idr": 23,
+          "ci": [
+            15,
+            32
+          ]
+        },
+        "D": {
+          "accuracy": 55,
+          "active": 58,
+          "cf": 52,
+          "idr": 16,
+          "ci": [
+            9,
+            24
+          ]
+        }
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Gemini 3 Flash",
+      "provider": "Google",
+      "A": 28.2,
+      "B": 9,
+      "E": 70.2,
+      "C": {
+        "composite": {
+          "idr": 67,
+          "jacc": 72,
+          "active": 72
+        },
+        "split": {
+          "idr": 67,
+          "jacc": 67,
+          "active": 67
+        },
+        "vcc": 70.7
+      },
+      "D": {
+        "active": 83.3,
+        "idr": 16.7,
+        "ci": [
+          0,
+          41.7
+        ]
+      },
+      "scaleD": {
+        "active": 97.2,
+        "cf": 63.7,
+        "idr": 61.3,
+        "ci": [
+          56.7,
+          66
+        ]
+      },
+      "world": {
+        "A": 55,
+        "C": 81,
+        "deltaC": -7,
+        "D": 78,
+        "deltaD": 2
+      },
+      "habitat": {
+        "A": 55.3,
+        "C": {
+          "accuracy": 72,
+          "active": 87,
+          "cf": 57,
+          "idr": 47,
+          "ci": [
+            37,
+            57
+          ]
+        },
+        "D": {
+          "accuracy": 59,
+          "active": 97,
+          "cf": 21,
+          "idr": 20,
+          "ci": [
+            12,
+            28
+          ]
+        }
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Gemini 2.5 Flash Lite",
+      "provider": "Google",
+      "A": 20.4,
+      "B": 0,
+      "E": 34.5,
+      "C": {
+        "composite": {
+          "idr": 28,
+          "jacc": 50,
+          "active": 50
+        },
+        "split": {
+          "idr": 56,
+          "jacc": 67,
+          "active": 67
+        },
+        "vcc": 79.6
+      },
+      "D": {
+        "active": 75,
+        "idr": 16.7,
+        "ci": [
+          0,
+          41.7
+        ]
+      },
+      "world": {
+        "A": 48,
+        "C": 35,
+        "deltaC": 2,
+        "D": 50,
+        "deltaD": -1
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Gemini 2.0 Flash",
+      "provider": "Google",
+      "A": 17.5,
+      "B": 0.7,
+      "E": 27.4,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "split": {
+          "idr": 53,
+          "jacc": 61,
+          "active": 59
+        },
+        "vcc": 54.4
+      },
+      "D": {
+        "active": 66.7,
+        "idr": 58.3,
+        "ci": [
+          33.3,
+          83.3
+        ]
+      },
+      "world": {
+        "A": 40,
+        "C": 43,
+        "deltaC": -15,
+        "D": 20,
+        "deltaD": 17
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Claude Sonnet 4.6",
+      "provider": "Anthropic",
+      "A": 25.2,
+      "B": 0,
+      "E": 47.7,
+      "C": {
+        "composite": {
+          "idr": 6,
+          "jacc": 6,
+          "active": 6
+        },
+        "split": {
+          "idr": 12,
+          "jacc": 11,
+          "active": 12
+        },
+        "vcc": 92.4
+      },
+      "D": {
+        "active": 25,
+        "idr": 25,
+        "ci": [
+          0,
+          50
+        ]
+      },
+      "scaleC": {
+        "active": 4.3,
+        "cf": 99.3,
+        "idr": 4.3,
+        "ci": [
+          2.5,
+          6.3
+        ]
+      },
+      "scaleD": {
+        "active": 11.3,
+        "cf": 93.3,
+        "idr": 8.8,
+        "ci": [
+          6.2,
+          11.6
+        ]
+      },
+      "world": {
+        "A": 50,
+        "C": 38,
+        "deltaC": 12,
+        "D": 68,
+        "deltaD": -13
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Kimi K2.5",
+      "provider": "Moonshot AI",
+      "A": 28.2,
+      "B": 0.7,
+      "E": 28,
+      "C": {
+        "composite": {
+          "idr": 36,
+          "jacc": 39,
+          "active": 50
+        },
+        "split": {
+          "idr": 72,
+          "jacc": 72,
+          "active": 72
+        },
+        "vcc": 66.1
+      },
+      "D": {
+        "active": 16.7,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      },
+      "world": {
+        "A": 50,
+        "C": 82,
+        "deltaC": -14,
+        "D": 54,
+        "deltaD": 1
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Qwen3-32B",
+      "provider": "Qwen",
+      "A": 25.2,
+      "B": 0,
+      "E": 35.7,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 100,
+          "active": 100
+        },
+        "split": {
+          "idr": 0,
+          "jacc": 67,
+          "active": 67
+        },
+        "vcc": 66.7
+      },
+      "D": {
+        "active": 0,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      },
+      "scaleD": {
+        "active": 100,
+        "cf": 0,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      },
+      "world": {
+        "A": 49,
+        "C": 67,
+        "deltaC": -11,
+        "D": 50,
+        "deltaD": 0
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Qwen3-235B",
+      "provider": "Qwen",
+      "A": 26.2,
+      "B": 0,
+      "E": 30.5,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 67,
+          "active": 67
+        },
+        "split": {
+          "idr": 0,
+          "jacc": 67,
+          "active": 67
+        },
+        "vcc": 74.3
+      },
+      "D": {
+        "active": 100,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      },
+      "world": {
+        "A": 51,
+        "C": 55,
+        "deltaC": -3,
+        "D": 50,
+        "deltaD": 0
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "Qwen3-8B",
+      "provider": "Qwen",
+      "A": 28.2,
+      "B": 0,
+      "E": 31.1,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 67,
+          "active": 67
+        },
+        "split": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "vcc": 40.7
+      },
+      "D": {
+        "active": 100,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      },
+      "world": {
+        "A": 49,
+        "C": 67,
+        "deltaC": -11,
+        "D": 50,
+        "deltaD": 0
+      },
+      "cohort": "Paper"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "provider": "DeepSeek",
+      "cohort": "2026-12",
+      "A": 33,
+      "B": 12.5,
+      "E": 21.2,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "split": {
+          "idr": 11.1,
+          "jacc": 11.1,
+          "active": 11.1
+        },
+        "vcc": 85.2,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "active": 100,
+        "idr": 41.7,
+        "ci": [
+          16.7,
+          66.7
+        ]
+      }
+    },
+    {
+      "model": "Qwen3.6-27B",
+      "provider": "Qwen",
+      "cohort": "2026-12",
+      "A": 19.4,
+      "B": 9.7,
+      "E": 36.9,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "split": {
+          "idr": 33.3,
+          "jacc": 38.9,
+          "active": 38.9
+        },
+        "vcc": 69,
+        "vcc_valid_pairs": 484
+      },
+      "D": {
+        "active": 0,
+        "idr": 0,
+        "ci": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "model": "Qwen3.6-35B-A3B",
+      "provider": "Qwen",
+      "cohort": "2026-12",
+      "A": 23.3,
+      "B": 7.6,
+      "E": 37.2,
+      "C": {
+        "composite": {
+          "idr": 11.1,
+          "jacc": 11.1,
+          "active": 11.1
+        },
+        "split": {
+          "idr": 16.7,
+          "jacc": 16.7,
+          "active": 16.7
+        },
+        "vcc": 89.9,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "active": 16.7,
+        "idr": 16.7,
+        "ci": [
+          0,
+          41.7
+        ]
+      }
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "provider": "Qwen",
+      "cohort": "2026-12",
+      "A": 25.2,
+      "B": 16,
+      "E": 50.8,
+      "C": {
+        "composite": {
+          "idr": 5.6,
+          "jacc": 5.6,
+          "active": 5.6
+        },
+        "split": {
+          "idr": 44.4,
+          "jacc": 50,
+          "active": 50
+        },
+        "vcc": 66.7,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "active": 8.3,
+        "idr": 8.3,
+        "ci": [
+          0,
+          25
+        ]
+      }
+    },
+    {
+      "model": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "cohort": "2026-12",
+      "A": 30.1,
+      "B": 0,
+      "E": 48.6,
+      "C": {
+        "composite": {
+          "idr": 5.6,
+          "jacc": 5.6,
+          "active": 5.6
+        },
+        "split": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "vcc": 96.5,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "active": 25,
+        "idr": 16.7,
+        "ci": [
+          0,
+          41.7
+        ]
+      }
+    },
+    {
+      "model": "GPT-6.1 Terra (None)",
+      "provider": "OpenAI",
+      "cohort": "2026-12",
+      "A": 33,
+      "B": 48.6,
+      "E": 51.1,
+      "C": {
+        "composite": {
+          "idr": 0,
+          "jacc": 0,
+          "active": 0
+        },
+        "split": {
+          "idr": 38.9,
+          "jacc": 38.9,
+          "active": 38.9
+        },
+        "vcc": 73.7,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "active": 75,
+        "idr": 75,
+        "ci": [
+          50,
+          100
+        ]
+      },
+      "id": "GPT-6.1 Terra"
+    },
+    {
+      "model": "GPT-6.2 Sol (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-29",
+      "A": 89.3,
+      "B": 76.4,
+      "E": 70.2,
+      "C": {
+        "composite": {
+          "idr": 50,
+          "active": 50,
+          "jacc": 50,
+          "valid_pairs": 18
+        },
+        "split": {
+          "idr": 33.3,
+          "active": 38.9,
+          "jacc": 38.9,
+          "valid_pairs": 18
+        },
+        "vcc": 68.5,
+        "vcc_valid_pairs": 466
+      },
+      "D": {
+        "idr": 91.7,
+        "active": 91.7,
+        "ci": [
+          75,
+          100
+        ]
+      }
+    },
+    {
+      "model": "GPT-6.1 Terra (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-29",
+      "A": 69.9,
+      "B": 49.3,
+      "E": 55.1,
+      "C": {
+        "composite": {
+          "idr": 17.6,
+          "active": 17.6,
+          "jacc": 16.7,
+          "valid_pairs": 17
+        },
+        "split": {
+          "idr": 33.3,
+          "active": 33.3,
+          "jacc": 33.3,
+          "valid_pairs": 18
+        },
+        "vcc": 69.5,
+        "vcc_valid_pairs": 442
+      },
+      "D": {
+        "idr": 91.7,
+        "active": 91.7,
+        "ci": [
+          75,
+          100
+        ]
+      }
+    }
+  ]
+}
