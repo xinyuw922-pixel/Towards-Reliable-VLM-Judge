@@ -8,7 +8,7 @@ export function guideHTML(release, available) {
     <p>Full shows a successful trajectory. NoCue removes a presentation cue without changing the outcome. CF is a counterfactual failure paired with Full.</p>
     <p>Composite presents a single storyboard. Split presents the frames separately. The difference (Δ) is measured in percentage points, using the displayed scores.</p>
     <h3>Metrics</h3>
-    <dl>${['idr','jacc','active','vcc','cf','ci'].map(k => `<dt>${metrics[k][0]}</dt><dd>${metrics[k][1]}</dd>`).join('')}</dl>
+    <dl>${['overall','idr','jacc','active','vcc','cf','ci'].map(k => `<dt>${metrics[k][0]}</dt><dd>${metrics[k][1]}</dd>`).join('')}</dl>
     ${available.map(b => `<h3>${b.label}</h3>${b.views.map(key => {
       const v = views[key];
       return `<p><strong>${v.title} · ${v.support}</strong>${v.note}</p>`;
@@ -48,7 +48,9 @@ function group(all, models, key, heading) {
   const v = views[key];
   const rows = [];
   const add = (label, metric, read) => rows.push(metricRow(all,models,label,metric,read));
-  if (key === 'C') {
+  if (key === 'overview') {
+    add('Overall Score', 'overall', m => section(m,key).overall);
+  } else if (key === 'C') {
     for (const k of pairedMetrics) {
       for (const mode of formats) {
         add(`${metrics[k][0]} · ${metrics[mode][0]}`, k, m=>m.C?.[mode]?.[k]);
@@ -69,7 +71,7 @@ function group(all, models, key, heading) {
 
 export function profileHTML(all, selected, view) {
   const single = selected.length===1;
-  const order = Object.values(benchmarks).flatMap(b => b.views.filter(v => v!=='overview').map(v => [v,b.label]));
+  const order = Object.values(benchmarks).flatMap(b => b.views.map(v => [v,b.label]));
   order.sort(([a],[b]) => Number(b===view)-Number(a===view));
   const next = all.filter(m => !selected.includes(m));
   const add = selected.length >= 4 || !next.length ? '' :

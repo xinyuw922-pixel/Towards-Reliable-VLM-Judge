@@ -17,7 +17,7 @@ export function mark(model) {
 }
 
 export const isPaired = state => state.view === 'C' && state.mode === 'both';
-export const overviewMetric = key => ['A','B','E'].includes(key) ? 'Accuracy' : 'Raw IDR';
+export const overviewMetric = key => key==='overall' ? 'Score' : ['A','B','E'].includes(key) ? 'Accuracy' : 'Raw IDR';
 const dot = type => `<span class="key-dot ${type}"></span>`;
 const pos = n => `style="left:${n}%"`;
 

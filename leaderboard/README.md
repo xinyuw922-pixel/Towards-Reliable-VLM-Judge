@@ -31,6 +31,12 @@ Use numbers from 0 to 100, not fractions or strings. The table displays one deci
 
 Ranks use the selected metric in descending order before search and pagination, with competition ranking (1, 1, 3). Profile medians and ranks use only models reporting the metric. CSV contains the full filtered view, JSON the unfiltered release. If the tasks, support or protocol change, add a distinct view in [metrics.js](metrics.js); do not relabel old results.
 
+All Tasks defaults to Overall Score, a leaderboard-only summary:
+`(A + B + (C Composite + C Split) / 2 + D + E) / 5`.
+A, B and E use accuracy; C and D use raw IDR. The browser computes Overall from the
+published scores and rounds to one decimal before ranking. Missing inputs leave
+Overall unranked. The CSV includes Overall; release JSON retains the source metrics.
+
 ## Preflight
 
 Run in the browser console on the leaderboard page. The same loader validates IDs, scores, formats and intervals on page load.

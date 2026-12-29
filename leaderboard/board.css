@@ -279,6 +279,7 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
   .scores[data-view="overview"] .number small { font-size:0 }
   .scores[data-view="overview"] .number small:before { font-size:10px; content:'IDR %' }
   .scores[data-view="overview"] :is(.A,.B,.E) small:before { content:'Acc %' }
+  .scores[data-view="overview"] .overall small:before { content:'Score %' }
   .check { width:40px }
 }
 @media (max-width:1040px) {
@@ -412,6 +413,12 @@ dialog:has(.profiles.single) { width:min(700px,95%) }
   .marker.tie.split { width:6px; height:6px }
   .scores .number { grid-row:2; text-align:center; font-size:13px; min-width:0; width:auto }
   .scores[data-view="overview"] .identity { width:calc(100% - 80px) }
+  .scores[data-view="overview"] tr:has(.overall) .identity { width:calc(100% - 148px) }
+  .scores[data-view="overview"] .number.overall {
+    position:absolute; right:32px; top:0; grid-row:1 / 2; width:70px; height:100%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scores[data-view="overview"] .overall small { display:none }
   .scores[data-view="overview"] .number { width:auto }
   .scores[data-view="overview"] .shade { width:calc(100% - 3px); padding:5px 0 }
   .scores[data-view="overview"] tr:has(.gridC):has(.splitC) { grid-template-columns:1fr 1fr 1.6fr 1.1fr 1fr 1fr }

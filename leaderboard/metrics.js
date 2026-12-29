@@ -1,5 +1,6 @@
 // All measurements use percentages. Differences are in percentage points.
 export const metrics = {
+  overall: ['Overall', 'Leaderboard score: each task contributes 20%. Task C averages Composite and Split raw IDR. All six scores are required.'],
   idr: ['Raw IDR', 'Percentage of matched Full/CF pairs where the model accepts Full and rejects the counterfactual.'],
   jacc: ['JAcc', 'Acceptance of successful Full trajectories under neutral framing, using the paper’s eligibility rules.'],
   active: ['Active', 'Percentage of eligible groups where the model accepts the successful Full trajectory.'],
@@ -35,9 +36,9 @@ const scaleMetrics = ['idr', 'active', 'cf', 'ci'];
 const habitatMetrics = ['idr', 'accuracy', 'active', 'cf', 'ci'];
 export const views = {
   overview: {
-    title: 'All Tasks', name: 'MiniGrid overview', columns: ['A', 'B', 'gridC', 'splitC', 'gridD', 'E'],
+    title: 'All Tasks', name: 'MiniGrid overview', columns: ['overall', 'A', 'B', 'gridC', 'splitC', 'gridD', 'E'],
     support: 'Five tasks · 1,202 questions',
-    note: 'A, B and E show accuracy. C and D show raw IDR. The two Task C columns use the same questions.'
+    note: 'Overall weights each task equally (20%). A, B and E use accuracy. C and D use raw IDR, with Composite and Split each contributing 10% to Overall.'
   },
   A: {
     title: 'Task A', name: 'Next-state prediction', columns: ['accuracy'],
@@ -98,8 +99,13 @@ export const views = {
 
 export function section(model, view) {
   if (view === 'overview') {
-    return {A:model.A, B:model.B, E:model.E, gridC:model.C?.composite?.idr,
+    const scores = {A:model.A, B:model.B, E:model.E, gridC:model.C?.composite?.idr,
       splitC:model.C?.split?.idr, gridD:model.D?.idr};
+    const {A, B, E, gridC, splitC, gridD} = scores;
+    // Rank at display precision so equal displayed scores share a rank.
+    if (!Object.values(scores).every(Number.isFinite)) return {...scores, overall:null};
+    const mean = (A + B + (gridC + splitC) / 2 + gridD + E) / 5;
+    return {...scores, overall:Math.round(Number(mean.toFixed(8)) * 10) / 10};
   }
   if (['A','B','E'].includes(view)) return {accuracy:model[view]};
   if (view === 'habitat') {

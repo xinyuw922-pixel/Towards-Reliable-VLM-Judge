@@ -7,7 +7,7 @@ const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const pageSize = 25;
 const state = {
-  benchmark: 'grid', view: 'overview', mode: 'both', metric: 'idr', sort: 'splitC',
+  benchmark: 'grid', view: 'overview', mode: 'both', metric: 'idr', sort: 'overall',
   ascending: false, page: 1, selection: new Set()
 };
 let releases, release, models, filtered, available, modes, comparison = [];
@@ -17,7 +17,7 @@ const panel = $('#panel');
 
 function configure(view) {
   state.view = view;
-  state.sort = view==='overview' ? 'splitC' : isPaired(state) ? 'split' : views[view].columns[0];
+  state.sort = isPaired(state) ? 'split' : views[view].columns[0];
   prepareColumns();
   state.page = 1;
   state.ascending = false;
@@ -132,7 +132,7 @@ function render() {
     (state.sort==='delta' ? metrics[state.metric][0]+' '+label : label+' '+metrics[state.metric][0]) : label;
   if (state.view==='overview') {
     const task = ['gridC','splitC'].includes(state.sort) ? 'Task '+label : label;
-    sortLabel = `${task} · ${overviewMetric(state.sort)}`;
+    sortLabel = state.sort==='overall' ? 'Overall Score' : `${task} · ${overviewMetric(state.sort)}`;
     $('#task small').textContent = 'Ranked by '+sortLabel;
   }
   $('#count').textContent = count+(ranked.length===1?' model':' models')+' · Ranked by '+sortLabel;
