@@ -6,6 +6,12 @@
     "source": "results/2026-12-29.json"
   },
   {
+    "id": "2026-12-31-cue",
+    "label": "Dec 31 · D-R cue v1",
+    "file": "results/2026-12-31-cue.json",
+    "source": "results/2026-12-31-cue.json"
+  },
+  {
     "id": "2026-12",
     "label": "December 2026",
     "file": "results/2026-12.json",

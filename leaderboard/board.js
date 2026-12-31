@@ -113,6 +113,18 @@ function controls() {
   $('#evidence').innerHTML = modes.map(mode =>
     `<button data-mode="${mode}" aria-pressed="${state.mode===mode}">${mode==='both'?'Both':metrics[mode][0]}</button>`).join('');
   $('#note').innerHTML = tab.key==='grid' && state.view!=='overview' ? v.note : `<strong>${v.support}</strong> ${v.note}`;
+  if (tab.key==='grid' && ['overview','D'].includes(state.view)) {
+    const revised = release.id==='2026-12-31-cue';
+    const target = revised ? '2026-12-29' : '2026-12-31-cue';
+    if (!releases.some(entry=>entry.id===target)) return;
+    const link = document.createElement('a');
+    link.href = '?release='+target+'&view='+state.view;
+    link.textContent = revised ? 'Original leaderboard' : 'D-R Memory retest (4 models)';
+    const explanation = revised
+      ? ' D-R cue v1: 24 Memory questions retested with a starting-room cue for both trajectories. NoCue retains its original masked frames. All other responses are unchanged. '
+      : ' ';
+    $('#note').append(explanation,link);
+  }
 }
 
 function render() {

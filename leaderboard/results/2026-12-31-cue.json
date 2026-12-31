@@ -1,0 +1,143 @@
+{
+  "edition": "D-R Memory cue v1",
+  "cohorts": {
+    "2026-12-31-cue": {
+      "date": "2026-12-31",
+      "benchmark": "MiniGrid",
+      "responses_per_model": 1688,
+      "reasoning_effort": "medium",
+      "revision": "D-R Memory cue v1",
+      "scoring": "24 Memory items retested with a cue-room panel on both trajectories, including NoCue (original trajectory masks retained). Other 1664 responses reused per model. D: 12 clean neutral groups, 20000 group bootstrap draws, seed 20260724. C: 18 unframed orig.clean groups, valid Full/CF pairs for IDR and Active, all Full for JAcc, matched valid UIDs for VCC. B threshold 0.90."
+    }
+  },
+  "models": [
+    {
+      "model": "GPT-6.2 Sol (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-31-cue",
+      "A": 89.3,
+      "B": 76.4,
+      "E": 70.2,
+      "C": {
+        "composite": {
+          "idr": 50.0,
+          "active": 50.0,
+          "jacc": 50.0,
+          "valid_pairs": 18
+        },
+        "split": {
+          "idr": 33.3,
+          "active": 38.9,
+          "jacc": 38.9,
+          "valid_pairs": 18
+        },
+        "vcc": 68.5,
+        "vcc_valid_pairs": 466
+      },
+      "D": {
+        "idr": 100.0,
+        "active": 100.0,
+        "ci": [
+          100.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "model": "GPT-6.2 Astra (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-31-cue",
+      "A": 83.5,
+      "B": 89.6,
+      "E": 80.3,
+      "C": {
+        "composite": {
+          "idr": 55.6,
+          "active": 61.1,
+          "jacc": 61.1,
+          "valid_pairs": 18
+        },
+        "split": {
+          "idr": 61.1,
+          "active": 61.1,
+          "jacc": 61.1,
+          "valid_pairs": 18
+        },
+        "vcc": 86.2,
+        "vcc_valid_pairs": 470
+      },
+      "D": {
+        "idr": 100.0,
+        "active": 100.0,
+        "ci": [
+          100.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "model": "GPT-6.1 Sol (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-31-cue",
+      "A": 56.3,
+      "B": 56.9,
+      "E": 77.5,
+      "C": {
+        "composite": {
+          "idr": 55.6,
+          "active": 66.7,
+          "jacc": 66.7,
+          "valid_pairs": 18
+        },
+        "split": {
+          "idr": 72.2,
+          "active": 72.2,
+          "jacc": 72.2,
+          "valid_pairs": 18
+        },
+        "vcc": 74.5,
+        "vcc_valid_pairs": 486
+      },
+      "D": {
+        "idr": 100.0,
+        "active": 100.0,
+        "ci": [
+          100.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "model": "GPT-6.1 Terra (Medium)",
+      "provider": "OpenAI",
+      "cohort": "2026-12-31-cue",
+      "A": 69.9,
+      "B": 49.3,
+      "E": 55.1,
+      "C": {
+        "composite": {
+          "idr": 17.6,
+          "active": 17.6,
+          "jacc": 16.7,
+          "valid_pairs": 17
+        },
+        "split": {
+          "idr": 33.3,
+          "active": 33.3,
+          "jacc": 33.3,
+          "valid_pairs": 18
+        },
+        "vcc": 69.5,
+        "vcc_valid_pairs": 442
+      },
+      "D": {
+        "idr": 100.0,
+        "active": 100.0,
+        "ci": [
+          100.0,
+          100.0
+        ]
+      }
+    }
+  ]
+}
