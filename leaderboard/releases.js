@@ -58,7 +58,8 @@ export function validateModels(data) {
       }
     }
     if (!reported) throw new Error('No reported scores: '+id);
-    return {...row, id, name:row.model};
+    // Keep historical IDs stable for shared links, but omit effort from display names.
+    return {...row, id, name:row.model.replace(/ \((Medium|None)\)$/i, '')};
   });
 }
 

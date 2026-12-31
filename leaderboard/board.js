@@ -115,7 +115,7 @@ function controls() {
   $('#note').innerHTML = tab.key==='grid' && state.view!=='overview' ? v.note : `<strong>${v.support}</strong> ${v.note}`;
   if (tab.key==='grid' && ['overview','D'].includes(state.view)) {
     const revised = release.id==='2026-12-31-cue';
-    const target = revised ? '2026-12-29' : '2026-12-31-cue';
+    const target = revised ? releases[0].id : '2026-12-31-cue';
     if (!releases.some(entry=>entry.id===target)) return;
     const link = document.createElement('a');
     link.href = '?release='+target+'&view='+state.view;
